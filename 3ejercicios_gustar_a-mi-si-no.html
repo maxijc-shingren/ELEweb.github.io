@@ -244,58 +244,62 @@
       margin: 4px 0;
     }
 
-    /* Options Grid */
+    /* Radio Options Grid */
     .options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 10px;
     }
 
-    .option-btn {
-      appearance: none;
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       background: #ffffff;
       border: 1.5px solid var(--border);
       border-radius: 8px;
       padding: 10px 14px;
-      text-align: left;
       font-size: 0.95rem;
       color: var(--text);
       cursor: pointer;
       transition: all 0.15s ease;
-      font-family: inherit;
+      user-select: none;
     }
 
-    .option-btn:hover {
+    .option-label:hover {
       border-color: var(--primary);
       background: var(--primary-light);
     }
 
-    .option-btn.selected {
+    .option-label input[type="radio"] {
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-label:has(input[type="radio"]:checked) {
       border-color: var(--primary);
       background: var(--primary-light);
       color: var(--primary-dark);
       font-weight: 600;
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16);
     }
 
-    .option-btn.opt-correct {
+    .option-label.opt-correct {
       border-color: var(--success-border) !important;
       background: var(--success-bg) !important;
       color: var(--success-text) !important;
       font-weight: 700;
     }
 
-    .option-btn.opt-incorrect {
+    .option-label.opt-incorrect {
       border-color: var(--error-border) !important;
       background: var(--error-bg) !important;
       color: var(--error-text) !important;
       font-weight: 600;
-    }
-
-    .option-btn.opt-missed {
-      border: 2px dashed var(--success-border) !important;
-      background: #f0fdf4 !important;
-      color: var(--success-text) !important;
     }
 
     .feedback-note {
@@ -357,74 +361,27 @@
       font-size: 1.02rem;
       font-weight: 600;
       color: #0f172a;
-      margin: 0 0 12px;
+      margin: 0 0 10px;
     }
 
-    .reaction-pills {
+    .free-response-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .pill-btn {
-      appearance: none;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      font-family: inherit;
-    }
-
-    .pill-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-light);
-    }
-
-    .pill-btn.active {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .pill-btn.pill-error {
-      border-color: var(--error-border);
-      background: var(--error-bg);
-      color: var(--error-text);
-    }
-
-    .sentence-builder {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .reaction-prefix {
+    .free-response-label {
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--accent);
-      background: var(--accent-light);
-      border: 1px solid #99f6e4;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.94rem;
-      min-width: 140px;
-      text-align: center;
     }
 
     .sentence-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 9px 12px;
+      width: 100%;
+      padding: 10px 14px;
       border: 1.5px solid var(--border);
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-family: inherit;
       color: var(--text);
       background: #ffffff;
@@ -624,12 +581,6 @@
       section.activity-card {
         padding: 18px 14px;
       }
-      .reaction-prefix {
-        width: 100%;
-      }
-      .sentence-input {
-        width: 100%;
-      }
     }
 
     @media print {
@@ -687,76 +638,76 @@
     <!-- ===================================================================== -->
     <section id="parte-1" class="activity-card">
       <div class="section-header">
-        <span class="section-tag">Primera parte · Selección múltiple (2 respuestas válidas)</span>
+        <span class="section-tag">Primera parte · Opción múltiple</span>
         <h2>Reaccioná a estas frases</h2>
-        <p>Para cada frase, seleccioná las <strong>dos</strong> reacciones posibles (una si estás de acuerdo y otra si no estás de acuerdo).</p>
+        <p>Elegí <strong>una</strong> reacción posible para cada frase (según si expresás acuerdo o desacuerdo).</p>
       </div>
 
       <div id="part1-container">
         <!-- Ítem 1.1 -->
-        <div class="question-item" data-part="1" data-q="0">
+        <div class="question-item" id="p1-item-0">
           <p class="q-title">1. Me gusta salir con mis amigos todos los findes.</p>
           <div class="options-grid">
-            <button type="button" class="option-btn" data-opt="0">a. A mí también</button>
-            <button type="button" class="option-btn" data-opt="1">b. A mí tampoco</button>
-            <button type="button" class="option-btn" data-opt="2">c. A mí sí</button>
-            <button type="button" class="option-btn" data-opt="3">d. A mí no</button>
+            <label class="option-label"><input type="radio" name="p1_q0" value="0"><span>a. A mí también</span></label>
+            <label class="option-label"><input type="radio" name="p1_q0" value="1"><span>b. A mí tampoco</span></label>
+            <label class="option-label"><input type="radio" name="p1_q0" value="2"><span>c. A mí sí</span></label>
+            <label class="option-label"><input type="radio" name="p1_q0" value="3"><span>d. A mí no</span></label>
           </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p1-fb-0"></div>
         </div>
 
         <!-- Ítem 1.2 -->
-        <div class="question-item" data-part="1" data-q="1">
+        <div class="question-item" id="p1-item-1">
           <p class="q-title">2. No me gusta la comida muy picante.</p>
           <div class="options-grid">
-            <button type="button" class="option-btn" data-opt="0">a. A mí también</button>
-            <button type="button" class="option-btn" data-opt="1">b. A mí tampoco</button>
-            <button type="button" class="option-btn" data-opt="2">c. A mí sí</button>
-            <button type="button" class="option-btn" data-opt="3">d. A mí no</button>
+            <label class="option-label"><input type="radio" name="p1_q1" value="0"><span>a. A mí también</span></label>
+            <label class="option-label"><input type="radio" name="p1_q1" value="1"><span>b. A mí tampoco</span></label>
+            <label class="option-label"><input type="radio" name="p1_q1" value="2"><span>c. A mí sí</span></label>
+            <label class="option-label"><input type="radio" name="p1_q1" value="3"><span>d. A mí no</span></label>
           </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p1-fb-1"></div>
         </div>
 
         <!-- Ítem 1.3 -->
-        <div class="question-item" data-part="1" data-q="2">
+        <div class="question-item" id="p1-item-2">
           <p class="q-title">3. Me interesa mucho conocer el Lago Titicaca en Bolivia.</p>
           <div class="options-grid">
-            <button type="button" class="option-btn" data-opt="0">a. A mí también</button>
-            <button type="button" class="option-btn" data-opt="1">b. A mí tampoco</button>
-            <button type="button" class="option-btn" data-opt="2">c. A mí sí</button>
-            <button type="button" class="option-btn" data-opt="3">d. A mí no</button>
+            <label class="option-label"><input type="radio" name="p1_q2" value="0"><span>a. A mí también</span></label>
+            <label class="option-label"><input type="radio" name="p1_q2" value="1"><span>b. A mí tampoco</span></label>
+            <label class="option-label"><input type="radio" name="p1_q2" value="2"><span>c. A mí sí</span></label>
+            <label class="option-label"><input type="radio" name="p1_q2" value="3"><span>d. A mí no</span></label>
           </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p1-fb-2"></div>
         </div>
 
         <!-- Ítem 1.4 -->
-        <div class="question-item" data-part="1" data-q="3">
+        <div class="question-item" id="p1-item-3">
           <p class="q-title">4. A mí me molestan los lugares con mucha gente.</p>
           <div class="options-grid">
-            <button type="button" class="option-btn" data-opt="0">a. A mí también</button>
-            <button type="button" class="option-btn" data-opt="1">b. A mí tampoco</button>
-            <button type="button" class="option-btn" data-opt="2">c. A mí sí</button>
-            <button type="button" class="option-btn" data-opt="3">d. A mí no</button>
+            <label class="option-label"><input type="radio" name="p1_q3" value="0"><span>a. A mí también</span></label>
+            <label class="option-label"><input type="radio" name="p1_q3" value="1"><span>b. A mí tampoco</span></label>
+            <label class="option-label"><input type="radio" name="p1_q3" value="2"><span>c. A mí sí</span></label>
+            <label class="option-label"><input type="radio" name="p1_q3" value="3"><span>d. A mí no</span></label>
           </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p1-fb-3"></div>
         </div>
 
         <!-- Ítem 1.5 -->
-        <div class="question-item" data-part="1" data-q="4">
+        <div class="question-item" id="p1-item-4">
           <p class="q-title">5. No me preocupa el pronóstico de lluvias para este finde...</p>
           <div class="options-grid">
-            <button type="button" class="option-btn" data-opt="0">a. A mí también</button>
-            <button type="button" class="option-btn" data-opt="1">b. A mí tampoco</button>
-            <button type="button" class="option-btn" data-opt="2">c. A mí sí</button>
-            <button type="button" class="option-btn" data-opt="3">d. A mí no</button>
+            <label class="option-label"><input type="radio" name="p1_q4" value="0"><span>a. A mí también</span></label>
+            <label class="option-label"><input type="radio" name="p1_q4" value="1"><span>b. A mí tampoco</span></label>
+            <label class="option-label"><input type="radio" name="p1_q4" value="2"><span>c. A mí sí</span></label>
+            <label class="option-label"><input type="radio" name="p1_q4" value="3"><span>d. A mí no</span></label>
           </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p1-fb-4"></div>
         </div>
       </div>
 
       <div class="actions-row">
-        <button type="button" class="btn btn-primary" id="btn-check-p1">Verificar primera parte</button>
-        <button type="button" class="btn btn-secondary" id="btn-reset-p1">Reiniciar</button>
+        <button type="button" class="btn btn-primary" onclick="checkPart1()">Verificar primera parte</button>
+        <button type="button" class="btn btn-secondary" onclick="resetPart1()">Reiniciar</button>
       </div>
       <div id="part1-score" class="score-banner" role="status"></div>
     </section>
@@ -773,79 +724,79 @@
 
       <div id="part2-container">
         <!-- Ítem 2.1 -->
-        <div class="question-item" data-part="2" data-q="0">
+        <div class="question-item" id="p2-item-0">
           <div class="dialogue-box">
             <p>— [...] al Caribe.</p>
             <p>— ¡Sí, yo también!</p>
           </div>
           <div class="options-grid">
-            <button type="button" class="option-btn" data-opt="0">a. Me encanta viajar...</button>
-            <button type="button" class="option-btn" data-opt="1">b. Sueño con viajar...</button>
-            <button type="button" class="option-btn" data-opt="2">c. Me interesa viajar...</button>
+            <label class="option-label"><input type="radio" name="p2_q0" value="0"><span>a. Me encanta viajar...</span></label>
+            <label class="option-label"><input type="radio" name="p2_q0" value="1"><span>b. Sueño con viajar...</span></label>
+            <label class="option-label"><input type="radio" name="p2_q0" value="2"><span>c. Me interesa viajar...</span></label>
           </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p2-fb-0"></div>
         </div>
 
         <!-- Ítem 2.2 -->
-        <div class="question-item" data-part="2" data-q="1">
+        <div class="question-item" id="p2-item-1">
           <div class="dialogue-box">
             <p>— [...] quién es él.</p>
             <p>— Yo tampoco.</p>
           </div>
           <div class="options-grid">
-            <button type="button" class="option-btn" data-opt="0">a. Me interesa saber...</button>
-            <button type="button" class="option-btn" data-opt="1">b. Me pregunto...</button>
-            <button type="button" class="option-btn" data-opt="2">c. No sé...</button>
+            <label class="option-label"><input type="radio" name="p2_q1" value="0"><span>a. Me interesa saber...</span></label>
+            <label class="option-label"><input type="radio" name="p2_q1" value="1"><span>b. Me pregunto...</span></label>
+            <label class="option-label"><input type="radio" name="p2_q1" value="2"><span>c. No sé...</span></label>
           </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p2-fb-1"></div>
         </div>
 
         <!-- Ítem 2.3 -->
-        <div class="question-item" data-part="2" data-q="2">
+        <div class="question-item" id="p2-item-2">
           <div class="dialogue-box">
             <p>— [...] mirar fútbol.</p>
             <p>— A mí no.</p>
           </div>
           <div class="options-grid">
-            <button type="button" class="option-btn" data-opt="0">a. Me encanta...</button>
-            <button type="button" class="option-btn" data-opt="1">b. No me gusta...</button>
-            <button type="button" class="option-btn" data-opt="2">c. Prefiero...</button>
+            <label class="option-label"><input type="radio" name="p2_q2" value="0"><span>a. Me encanta...</span></label>
+            <label class="option-label"><input type="radio" name="p2_q2" value="1"><span>b. No me gusta...</span></label>
+            <label class="option-label"><input type="radio" name="p2_q2" value="2"><span>c. Prefiero...</span></label>
           </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p2-fb-2"></div>
         </div>
 
         <!-- Ítem 2.4 -->
-        <div class="question-item" data-part="2" data-q="3">
+        <div class="question-item" id="p2-item-3">
           <div class="dialogue-box">
             <p>— [...] ir a ese museo.</p>
             <p>— ¿Por qué no? A mí sí.</p>
           </div>
           <div class="options-grid">
-            <button type="button" class="option-btn" data-opt="0">a. Me interesa mucho...</button>
-            <button type="button" class="option-btn" data-opt="1">b. No me interesa...</button>
-            <button type="button" class="option-btn" data-opt="2">c. No voy a...</button>
+            <label class="option-label"><input type="radio" name="p2_q3" value="0"><span>a. Me interesa mucho...</span></label>
+            <label class="option-label"><input type="radio" name="p2_q3" value="1"><span>b. No me interesa...</span></label>
+            <label class="option-label"><input type="radio" name="p2_q3" value="2"><span>c. No voy a...</span></label>
           </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p2-fb-3"></div>
         </div>
 
         <!-- Ítem 2.5 -->
-        <div class="question-item" data-part="2" data-q="4">
+        <div class="question-item" id="p2-item-4">
           <div class="dialogue-box">
             <p>— [...] más el cine que el teatro.</p>
             <p>— A mí no, yo prefiero el teatro.</p>
           </div>
           <div class="options-grid">
-            <button type="button" class="option-btn" data-opt="0">a. Me gusta...</button>
-            <button type="button" class="option-btn" data-opt="1">b. No me gusta...</button>
-            <button type="button" class="option-btn" data-opt="2">c. Voy a...</button>
+            <label class="option-label"><input type="radio" name="p2_q4" value="0"><span>a. Me gusta...</span></label>
+            <label class="option-label"><input type="radio" name="p2_q4" value="1"><span>b. No me gusta...</span></label>
+            <label class="option-label"><input type="radio" name="p2_q4" value="2"><span>c. Voy a...</span></label>
           </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p2-fb-4"></div>
         </div>
       </div>
 
       <div class="actions-row">
-        <button type="button" class="btn btn-primary" id="btn-check-p2">Verificar segunda parte</button>
-        <button type="button" class="btn btn-secondary" id="btn-reset-p2">Reiniciar</button>
+        <button type="button" class="btn btn-primary" onclick="checkPart2()">Verificar segunda parte</button>
+        <button type="button" class="btn btn-secondary" onclick="resetPart2()">Reiniciar</button>
       </div>
       <div id="part2-score" class="score-banner" role="status"></div>
     </section>
@@ -882,118 +833,504 @@
 
       <div id="part3-container">
         <!-- Ítem 3.1 -->
-        <div class="question-item" data-part="3" data-q="0" data-polarity="affirmative">
+        <div class="question-item" id="p3-item-0">
           <p class="martin-quote">1. «Me molesta cuando mis amigos llegan tarde a un encuentro».</p>
-          <div class="reaction-pills" role="group" aria-label="Elegí tu reacción para la frase 1">
-            <button type="button" class="pill-btn" data-val="A mí también">A mí también</button>
-            <button type="button" class="pill-btn" data-val="A mí tampoco">A mí tampoco</button>
-            <button type="button" class="pill-btn" data-val="A mí sí">A mí sí</button>
-            <button type="button" class="pill-btn" data-val="A mí no">A mí no</button>
+          <div class="free-response-row">
+            <label class="free-response-label" for="p3-input-0">Tu reacción:</label>
+            <input type="text" class="sentence-input" id="p3-input-0" placeholder="Escribí tu reacción (A mí también / A mí no) y una frase corta en presente...">
           </div>
-          <div class="sentence-builder">
-            <span class="reaction-prefix">Tu reacción...</span>
-            <input type="text" class="sentence-input" placeholder="completá con una frase corta en presente..." aria-label="Explicación en presente para la frase 1">
-          </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p3-fb-0"></div>
         </div>
 
         <!-- Ítem 3.2 -->
-        <div class="question-item" data-part="3" data-q="1" data-polarity="negative">
+        <div class="question-item" id="p3-item-1">
           <p class="martin-quote">2. «No me interesa ir a conciertos con mucha gente».</p>
-          <div class="reaction-pills" role="group" aria-label="Elegí tu reacción para la frase 2">
-            <button type="button" class="pill-btn" data-val="A mí también">A mí también</button>
-            <button type="button" class="pill-btn" data-val="A mí tampoco">A mí tampoco</button>
-            <button type="button" class="pill-btn" data-val="A mí sí">A mí sí</button>
-            <button type="button" class="pill-btn" data-val="A mí no">A mí no</button>
+          <div class="free-response-row">
+            <label class="free-response-label" for="p3-input-1">Tu reacción:</label>
+            <input type="text" class="sentence-input" id="p3-input-1" placeholder="Escribí tu reacción (A mí tampoco / A mí sí) y una frase corta en presente...">
           </div>
-          <div class="sentence-builder">
-            <span class="reaction-prefix">Tu reacción...</span>
-            <input type="text" class="sentence-input" placeholder="completá con una frase corta en presente..." aria-label="Explicación en presente para la frase 2">
-          </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p3-fb-1"></div>
         </div>
 
         <!-- Ítem 3.3 -->
-        <div class="question-item" data-part="3" data-q="2" data-polarity="affirmative">
+        <div class="question-item" id="p3-item-2">
           <p class="martin-quote">3. «Me gusta organizar excursiones a la naturaleza o hacer pícnics en el parque».</p>
-          <div class="reaction-pills" role="group" aria-label="Elegí tu reacción para la frase 3">
-            <button type="button" class="pill-btn" data-val="A mí también">A mí también</button>
-            <button type="button" class="pill-btn" data-val="A mí tampoco">A mí tampoco</button>
-            <button type="button" class="pill-btn" data-val="A mí sí">A mí sí</button>
-            <button type="button" class="pill-btn" data-val="A mí no">A mí no</button>
+          <div class="free-response-row">
+            <label class="free-response-label" for="p3-input-2">Tu reacción:</label>
+            <input type="text" class="sentence-input" id="p3-input-2" placeholder="Escribí tu reacción (A mí también / A mí no) y una frase corta en presente...">
           </div>
-          <div class="sentence-builder">
-            <span class="reaction-prefix">Tu reacción...</span>
-            <input type="text" class="sentence-input" placeholder="completá con una frase corta en presente..." aria-label="Explicación en presente para la frase 3">
-          </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p3-fb-2"></div>
         </div>
 
         <!-- Ítem 3.4 -->
-        <div class="question-item" data-part="3" data-q="3" data-polarity="affirmative">
+        <div class="question-item" id="p3-item-3">
           <p class="martin-quote">4. «Me preocupa gastar demasiado dinero en una sola noche».</p>
-          <div class="reaction-pills" role="group" aria-label="Elegí tu reacción para la frase 4">
-            <button type="button" class="pill-btn" data-val="A mí también">A mí también</button>
-            <button type="button" class="pill-btn" data-val="A mí tampoco">A mí tampoco</button>
-            <button type="button" class="pill-btn" data-val="A mí sí">A mí sí</button>
-            <button type="button" class="pill-btn" data-val="A mí no">A mí no</button>
+          <div class="free-response-row">
+            <label class="free-response-label" for="p3-input-3">Tu reacción:</label>
+            <input type="text" class="sentence-input" id="p3-input-3" placeholder="Escribí tu reacción (A mí también / A mí no) y una frase corta en presente...">
           </div>
-          <div class="sentence-builder">
-            <span class="reaction-prefix">Tu reacción...</span>
-            <input type="text" class="sentence-input" placeholder="completá con una frase corta en presente..." aria-label="Explicación en presente para la frase 4">
-          </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p3-fb-3"></div>
         </div>
 
         <!-- Ítem 3.5 -->
-        <div class="question-item" data-part="3" data-q="4" data-polarity="negative">
+        <div class="question-item" id="p3-item-4">
           <p class="martin-quote">5. «No me encanta bailar en discotecas; prefiero charlar en un bar tranquilo».</p>
-          <div class="reaction-pills" role="group" aria-label="Elegí tu reacción para la frase 5">
-            <button type="button" class="pill-btn" data-val="A mí también">A mí también</button>
-            <button type="button" class="pill-btn" data-val="A mí tampoco">A mí tampoco</button>
-            <button type="button" class="pill-btn" data-val="A mí sí">A mí sí</button>
-            <button type="button" class="pill-btn" data-val="A mí no">A mí no</button>
+          <div class="free-response-row">
+            <label class="free-response-label" for="p3-input-4">Tu reacción:</label>
+            <input type="text" class="sentence-input" id="p3-input-4" placeholder="Escribí tu reacción (A mí tampoco / A mí sí) y una frase corta en presente...">
           </div>
-          <div class="sentence-builder">
-            <span class="reaction-prefix">Tu reacción...</span>
-            <input type="text" class="sentence-input" placeholder="completá con una frase corta en presente..." aria-label="Explicación en presente para la frase 5">
-          </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p3-fb-4"></div>
         </div>
 
         <!-- Ítem 3.6 -->
-        <div class="question-item" data-part="3" data-q="5" data-polarity="affirmative">
+        <div class="question-item" id="p3-item-5">
           <p class="martin-quote">6. «Me interesa mucho el cine independiente y voy al teatro al menos mes por medio».</p>
-          <div class="reaction-pills" role="group" aria-label="Elegí tu reacción para la frase 6">
-            <button type="button" class="pill-btn" data-val="A mí también">A mí también</button>
-            <button type="button" class="pill-btn" data-val="A mí tampoco">A mí tampoco</button>
-            <button type="button" class="pill-btn" data-val="A mí sí">A mí sí</button>
-            <button type="button" class="pill-btn" data-val="A mí no">A mí no</button>
+          <div class="free-response-row">
+            <label class="free-response-label" for="p3-input-5">Tu reacción:</label>
+            <input type="text" class="sentence-input" id="p3-input-5" placeholder="Escribí tu reacción (A mí también / A mí no) y una frase corta en presente...">
           </div>
-          <div class="sentence-builder">
-            <span class="reaction-prefix">Tu reacción...</span>
-            <input type="text" class="sentence-input" placeholder="completá con una frase corta en presente..." aria-label="Explicación en presente para la frase 6">
-          </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p3-fb-5"></div>
         </div>
 
         <!-- Ítem 3.7 -->
-        <div class="question-item" data-part="3" data-q="6" data-polarity="negative">
+        <div class="question-item" id="p3-item-6">
           <p class="martin-quote">7. «No me molesta cambiar de plan a último momento si llueve o hace frío».</p>
-          <div class="reaction-pills" role="group" aria-label="Elegí tu reacción para la frase 7">
-            <button type="button" class="pill-btn" data-val="A mí también">A mí también</button>
-            <button type="button" class="pill-btn" data-val="A mí tampoco">A mí tampoco</button>
-            <button type="button" class="pill-btn" data-val="A mí sí">A mí sí</button>
-            <button type="button" class="pill-btn" data-val="A mí no">A mí no</button>
+          <div class="free-response-row">
+            <label class="free-response-label" for="p3-input-6">Tu reacción:</label>
+            <input type="text" class="sentence-input" id="p3-input-6" placeholder="Escribí tu reacción (A mí tampoco / A mí sí) y una frase corta en presente...">
           </div>
-          <div class="sentence-builder">
-            <span class="reaction-prefix">Tu reacción...</span>
-            <input type="text" class="sentence-input" placeholder="completá con una frase corta en presente..." aria-label="Explicación en presente para la frase 7">
-          </div>
-          <div class="feedback-note"></div>
+          <div class="feedback-note" id="p3-fb-6"></div>
         </div>
 
         <!-- Ítem 3.8 -->
-        <div class="question-item" data-part="3" data-q="7" data-polarity="affirmative">
+        <div class="question-item" id="p3-item-7">
           <p class="martin-quote">8. «Me gusta cocinar en casa e invitar a mis amigos a cenar».</p>
-          <div class="reaction-pills" role="group" aria-label="Elegí tu
+          <div class="free-response-row">
+            <label class="free-response-label" for="p3-input-7">Tu reacción:</label>
+            <input type="text" class="sentence-input" id="p3-input-7" placeholder="Escribí tu reacción (A mí también / A mí no) y una frase corta en presente...">
+          </div>
+          <div class="feedback-note" id="p3-fb-7"></div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-accent" onclick="checkPart3()">Revisar y calcular compatibilidad</button>
+        <button type="button" class="btn btn-outline" id="btn-copy-p3" onclick="copyPart3()">Copiar mis respuestas</button>
+        <button type="button" class="btn btn-secondary" onclick="toggleAnswerKey()">Ver / ocultar clave de respuestas</button>
+        <button type="button" class="btn btn-secondary" onclick="resetPart3()">Reiniciar</button>
+      </div>
+
+      <div id="compat-result" class="compat-result" role="status"></div>
+
+      <div id="answer-key" class="answer-key-container">
+        <h3 style="margin-bottom: 10px;">Clave de respuestas (ejemplos posibles)</h3>
+        <table class="key-table">
+          <thead>
+            <tr>
+              <th style="width: 55px;">Ítem</th>
+              <th>Si estás de acuerdo</th>
+              <th>Si no estás de acuerdo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td><strong>A mí también</strong>, siempre llego puntual.</td>
+              <td><strong>A mí no</strong>, a veces yo también llego diez minutos tarde.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td><strong>A mí tampoco</strong>, prefiero escuchar música en casa.</td>
+              <td><strong>A mí sí</strong>, compro entradas para festivales todo el tiempo.</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td><strong>A mí también</strong>, camino por la montaña todos los fines de semana.</td>
+              <td><strong>A mí no</strong>, prefiero actividades dentro de la ciudad.</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td><strong>A mí también</strong>, siempre miro los precios antes de pedir.</td>
+              <td><strong>A mí no</strong>, los fines de semana no pienso en el presupuesto.</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td><strong>A mí tampoco</strong>, hablo mucho y la música fuerte me cansa.</td>
+              <td><strong>A mí sí</strong>, salgo a bailar con mis amigos todos los viernes.</td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td><strong>A mí también</strong>, veo películas europeas cada semana.</td>
+              <td><strong>A mí no</strong>, nunca voy al teatro; prefiero ver series en casa.</td>
+            </tr>
+            <tr>
+              <td><strong>7</strong></td>
+              <td><strong>A mí tampoco</strong>, siempre busco una alternativa rápida.</td>
+              <td><strong>A mí sí</strong>, odio cancelar una salida organizada.</td>
+            </tr>
+            <tr>
+              <td><strong>8</strong></td>
+              <td><strong>A mí también</strong>, preparo pasta casera para todo el grupo.</td>
+              <td><strong>A mí no</strong>, no cocino bien y siempre pido comida por aplicación.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Material didáctico de Español como Lengua Extranjera (ELE) · Nivel A1 Intermedio · <strong>Ruspanski Arg</strong>
+    </footer>
+  </div>
+
+  <script>
+    // ==========================================
+    // PRIMERA PARTE (una opción basta: acuerdo o desacuerdo)
+    // ==========================================
+    var part1Rules = [
+      {
+        valid: ["0", "3"],
+        explanation: "La frase es afirmativa («Me gusta...»). Tanto «a. A mí también» (acuerdo) como «d. A mí no» (desacuerdo) son correctas."
+      },
+      {
+        valid: ["1", "2"],
+        explanation: "La frase es negativa («No me gusta...»). Tanto «b. A mí tampoco» (acuerdo) como «c. A mí sí» (desacuerdo) son correctas."
+      },
+      {
+        valid: ["0", "3"],
+        explanation: "La frase es afirmativa («Me interesa...»). Tanto «a. A mí también» (acuerdo) como «d. A mí no» (desacuerdo) son correctas."
+      },
+      {
+        valid: ["0", "3"],
+        explanation: "La frase es afirmativa («me molestan...»). Tanto «a. A mí también» (acuerdo) como «d. A mí no» (desacuerdo) son correctas."
+      },
+      {
+        valid: ["1", "2"],
+        explanation: "La frase es negativa («No me preocupa...»). Tanto «b. A mí tampoco» (acuerdo) como «c. A mí sí» (desacuerdo) son correctas."
+      }
+    ];
+
+    function checkPart1() {
+      var score = 0;
+
+      for (var i = 0; i < part1Rules.length; i++) {
+        var card = document.getElementById("p1-item-" + i);
+        var fb = document.getElementById("p1-fb-" + i);
+        var radios = document.getElementsByName("p1_q" + i);
+        var selectedVal = null;
+
+        card.className = "question-item";
+        fb.className = "feedback-note";
+
+        for (var j = 0; j < radios.length; j++) {
+          var label = radios[j].parentElement;
+          label.classList.remove("opt-correct", "opt-incorrect");
+          if (radios[j].checked) {
+            selectedVal = radios[j].value;
+          }
+        }
+
+        if (selectedVal === null) {
+          card.classList.add("status-partial");
+          fb.classList.add("fb-partial", "visible");
+          fb.textContent = "⚠ Elegí una opción antes de verificar.";
+        } else if (part1Rules[i].valid.indexOf(selectedVal) !== -1) {
+          score++;
+          card.classList.add("status-correct");
+          radios[Number(selectedVal)].parentElement.classList.add("opt-correct");
+          fb.classList.add("fb-correct", "visible");
+          fb.textContent = "✓ ¡Muy bien! " + part1Rules[i].explanation;
+        } else {
+          card.classList.add("status-incorrect");
+          radios[Number(selectedVal)].parentElement.classList.add("opt-incorrect");
+          fb.classList.add("fb-incorrect", "visible");
+          fb.textContent = "✗ Incorrecto. " + part1Rules[i].explanation;
+        }
+      }
+
+      var scoreBox = document.getElementById("part1-score");
+      scoreBox.className = "score-banner visible " + (score === 5 ? "good" : score >= 3 ? "mid" : "low");
+      scoreBox.textContent = "Resultado Primera Parte: " + score + " de 5 respuestas correctas.";
+    }
+
+    function resetPart1() {
+      for (var i = 0; i < part1Rules.length; i++) {
+        var card = document.getElementById("p1-item-" + i);
+        var fb = document.getElementById("p1-fb-" + i);
+        var radios = document.getElementsByName("p1_q" + i);
+
+        card.className = "question-item";
+        fb.className = "feedback-note";
+        fb.textContent = "";
+
+        for (var j = 0; j < radios.length; j++) {
+          radios[j].checked = false;
+          radios[j].parentElement.classList.remove("opt-correct", "opt-incorrect");
+        }
+      }
+      var scoreBox = document.getElementById("part1-score");
+      scoreBox.className = "score-banner";
+      scoreBox.textContent = "";
+    }
+
+    // ==========================================
+    // SEGUNDA PARTE
+    // ==========================================
+    var part2Rules = [
+      {
+        correct: "1",
+        explanation: "Correcta: «b. Sueño con viajar...». La respuesta usa «yo también» (sujeto «yo»), que coincide con «(yo) sueño», no con verbos tipo «gustar»."
+      },
+      {
+        correct: "2",
+        explanation: "Correcta: «c. No sé...». «Yo tampoco» reacciona a una oración negativa con sujeto «yo» («yo no sé»)."
+      },
+      {
+        correct: "0",
+        explanation: "Correcta: «a. Me encanta...». «A mí no» expresa desacuerdo con una frase afirmativa que usa un verbo tipo «gustar»."
+      },
+      {
+        correct: "1",
+        explanation: "Correcta: «b. No me interesa...». «A mí sí» expresa desacuerdo frente a una oración negativa con verbo dativo."
+      },
+      {
+        correct: "0",
+        explanation: "Correcta: «a. Me gusta...». «A mí no» contradice la afirmación «Me gusta más el cine que el teatro»."
+      }
+    ];
+
+    function checkPart2() {
+      var score = 0;
+
+      for (var i = 0; i < part2Rules.length; i++) {
+        var card = document.getElementById("p2-item-" + i);
+        var fb = document.getElementById("p2-fb-" + i);
+        var radios = document.getElementsByName("p2_q" + i);
+        var selectedVal = null;
+
+        card.className = "question-item";
+        fb.className = "feedback-note";
+
+        for (var j = 0; j < radios.length; j++) {
+          var label = radios[j].parentElement;
+          label.classList.remove("opt-correct", "opt-incorrect");
+          if (radios[j].checked) {
+            selectedVal = radios[j].value;
+          }
+        }
+
+        if (selectedVal === null) {
+          card.classList.add("status-partial");
+          fb.classList.add("fb-partial", "visible");
+          fb.textContent = "⚠ Elegí una opción antes de verificar.";
+        } else if (selectedVal === part2Rules[i].correct) {
+          score++;
+          card.classList.add("status-correct");
+          radios[Number(selectedVal)].parentElement.classList.add("opt-correct");
+          fb.classList.add("fb-correct", "visible");
+          fb.textContent = "✓ " + part2Rules[i].explanation;
+        } else {
+          card.classList.add("status-incorrect");
+          radios[Number(selectedVal)].parentElement.classList.add("opt-incorrect");
+          fb.classList.add("fb-incorrect", "visible");
+          fb.textContent = "✗ " + part2Rules[i].explanation;
+        }
+      }
+
+      var scoreBox = document.getElementById("part2-score");
+      scoreBox.className = "score-banner visible " + (score === 5 ? "good" : score >= 3 ? "mid" : "low");
+      scoreBox.textContent = "Resultado Segunda Parte: " + score + " de 5 respuestas correctas.";
+    }
+
+    function resetPart2() {
+      for (var i = 0; i < part2Rules.length; i++) {
+        var card = document.getElementById("p2-item-" + i);
+        var fb = document.getElementById("p2-fb-" + i);
+        var radios = document.getElementsByName("p2_q" + i);
+
+        card.className = "question-item";
+        fb.className = "feedback-note";
+        fb.textContent = "";
+
+        for (var j = 0; j < radios.length; j++) {
+          radios[j].checked = false;
+          radios[j].parentElement.classList.remove("opt-correct", "opt-incorrect");
+        }
+      }
+      var scoreBox = document.getElementById("part2-score");
+      scoreBox.className = "score-banner";
+      scoreBox.textContent = "";
+    }
+
+    // ==========================================
+    // TERCERA PARTE (respuesta libre y compatibilidad)
+    // ==========================================
+    var part3Polarity = [
+      "affirmative", // 1. Me molesta...
+      "negative",    // 2. No me interesa...
+      "affirmative", // 3. Me gusta...
+      "affirmative", // 4. Me preocupa...
+      "negative",    // 5. No me encanta...
+      "affirmative", // 6. Me interesa...
+      "negative",    // 7. No me molesta...
+      "affirmative"  // 8. Me gusta...
+    ];
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function checkPart3() {
+      var matches = 0;
+      var emptyCount = 0;
+      var polarityErrors = 0;
+
+      for (var i = 0; i < part3Polarity.length; i++) {
+        var card = document.getElementById("p3-item-" + i);
+        var input = document.getElementById("p3-input-" + i);
+        var fb = document.getElementById("p3-fb-" + i);
+        var raw = input.value.trim();
+        var norm = normalizeText(raw);
+        var pol = part3Polarity[i];
+
+        card.className = "question-item";
+        fb.className = "feedback-note";
+
+        if (!raw) {
+          emptyCount++;
+          card.classList.add("status-partial");
+          fb.classList.add("fb-partial", "visible");
+          fb.textContent = "⚠ Completá este campo con tu reacción y una frase corta en presente.";
+          continue;
+        }
+
+        var hasTambien = norm.indexOf("a mi tambien") !== -1;
+        var hasTampoco = norm.indexOf("a mi tampoco") !== -1;
+        var hasSi = /(^|[^a-z])a mi si([^a-z]|$)/.test(norm);
+        var hasNo = /(^|[^a-z])a mi no([^a-z]|$)/.test(norm);
+
+        if (!hasTambien && !hasTampoco && !hasSi && !hasNo) {
+          polarityErrors++;
+          card.classList.add("status-partial");
+          fb.classList.add("fb-partial", "visible");
+          fb.textContent = "⚠ Recordá empezar tu respuesta con «A mí también», «A mí tampoco», «A mí sí» o «A mí no».";
+          continue;
+        }
+
+        if (pol === "affirmative") {
+          if (hasTambien) {
+            matches++;
+            card.classList.add("status-correct");
+            fb.classList.add("fb-correct", "visible");
+            fb.textContent = "✓ ¡Coincidencia! Usaste bien «A mí también» frente a una frase afirmativa.";
+          } else if (hasNo) {
+            card.classList.add("status-correct");
+            fb.classList.add("fb-correct", "visible");
+            fb.textContent = "✓ Usaste bien «A mí no» para expresar desacuerdo con una frase afirmativa.";
+          } else {
+            polarityErrors++;
+            card.classList.add("status-incorrect");
+            fb.classList.add("fb-incorrect", "visible");
+            fb.textContent = "✗ ¡Ojo! La frase de Martín es afirmativa. Corresponde usar «A mí también» (acuerdo) o «A mí no» (desacuerdo).";
+          }
+        } else {
+          if (hasTampoco) {
+            matches++;
+            card.classList.add("status-correct");
+            fb.classList.add("fb-correct", "visible");
+            fb.textContent = "✓ ¡Coincidencia! Usaste bien «A mí tampoco» frente a una frase negativa.";
+          } else if (hasSi) {
+            card.classList.add("status-correct");
+            fb.classList.add("fb-correct", "visible");
+            fb.textContent = "✓ Usaste bien «A mí sí» para expresar desacuerdo con una frase negativa.";
+          } else {
+            polarityErrors++;
+            card.classList.add("status-incorrect");
+            fb.classList.add("fb-incorrect", "visible");
+            fb.textContent = "✗ ¡Ojo! La frase de Martín es negativa. Corresponde usar «A mí tampoco» (acuerdo) o «A mí sí» (desacuerdo).";
+          }
+        }
+      }
+
+      var resultBox = document.getElementById("compat-result");
+      resultBox.classList.add("visible");
+
+      var warningHtml = "";
+      if (emptyCount > 0 || polarityErrors > 0) {
+        warningHtml = '<p style="color: #78350f; background: #fef3c7; padding: 8px 12px; border-radius: 6px; font-size: 0.9rem;">Nota: Tenés ' + emptyCount + ' ítem(s) sin completar y ' + polarityErrors + ' observación(es) arriba.</p>';
+      }
+
+      var tierTitle = "";
+      var tierDesc = "";
+      if (matches >= 6) {
+        tierTitle = "¡Son el equipo perfecto!";
+        tierDesc = "Tienen exactamente el mismo estilo para salir.";
+      } else if (matches >= 3) {
+        tierTitle = "Son bastante compatibles";
+        tierDesc = "Pero necesitan negociar algunos planes.";
+      } else {
+        tierTitle = "Tienen gustos muy opuestos";
+        tierDesc = "¡Aunque quizá aprendan cosas nuevas juntos!";
+      }
+
+      resultBox.innerHTML =
+        '<span class="compat-score-pill">' + matches + ' de 8 coincidencias (A mí también / A mí tampoco)</span>' +
+        '<h3>' + tierTitle + '</h3>' +
+        '<p style="margin: 0 0 8px;">' + tierDesc + '</p>' +
+        warningHtml +
+        '<div class="compat-guide">' +
+        '<strong>Resultado: ¿Pueden ser buenos amigos?</strong>' +
+        '<ul>' +
+        '<li><strong>6 a 8 coincidencias:</strong> ¡Son el equipo perfecto! Tienen exactamente el mismo estilo para salir.</li>' +
+        '<li><strong>3 a 5 coincidencias:</strong> Son bastante compatibles, pero necesitan negociar algunos planes.</li>' +
+        '<li><strong>0 a 2 coincidencias:</strong> Tienen gustos muy opuestos, ¡aunque quizá aprendan cosas nuevas juntos!</li>' +
+        '</ul>' +
+        '</div>';
+    }
+
+    function copyPart3() {
+      var lines = ["¿Somos compatibles? - Mis respuestas:\n"];
+      for (var i = 0; i < 8; i++) {
+        var val = document.getElementById("p3-input-" + i).value.trim() || "[Sin responder]";
+        lines.push((i + 1) + ". " + val);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines.join("\n")).then(function () {
+          var btn = document.getElementById("btn-copy-p3");
+          var original = btn.textContent;
+          btn.textContent = "✓ ¡Respuestas copiadas!";
+          setTimeout(function () {
+            btn.textContent = original;
+          }, 2200);
+        });
+      }
+    }
+
+    function toggleAnswerKey() {
+      var keyDiv = document.getElementById("answer-key");
+      keyDiv.classList.toggle("visible");
+    }
+
+    function resetPart3() {
+      for (var i = 0; i < 8; i++) {
+        var card = document.getElementById("p3-item-" + i);
+        var input = document.getElementById("p3-input-" + i);
+        var fb = document.getElementById("p3-fb-" + i);
+
+        card.className = "question-item";
+        input.value = "";
+        fb.className = "feedback-note";
+        fb.textContent = "";
+      }
+      var resultBox = document.getElementById("compat-result");
+      resultBox.className = "compat-result";
+      resultBox.innerHTML = "";
+    }
+  </script>
+</body>
+</html>

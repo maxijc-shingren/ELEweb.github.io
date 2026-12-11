@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verbos «gustar» y reacciones | ELE A1 Intermedio - Ruspanski Arg</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+      --warn-text: #78350f;
+      --radius: 12px;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .wrapper {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Header */
+    header.hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0f766e 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    header.hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      line-height: 1.25;
+    }
+
+    header.hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    /* Quick Nav */
+    nav.section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      background: var(--card);
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    nav.section-nav a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav.section-nav a:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Grammar Quick Reference */
+    .grammar-box {
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .grammar-box summary {
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+    }
+
+    .grammar-card {
+      background: var(--accent-light);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccfbf1;
+    }
+
+    .grammar-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #115e59;
+    }
+
+    /* Sections */
+    section.activity-card {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.32rem;
+      color: #0f172a;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Question Items */
+    .question-item {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #fcfdff;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .question-item.status-correct {
+      border-color: var(--success-border);
+      background: #f6fef9;
+    }
+
+    .question-item.status-incorrect {
+      border-color: var(--error-border);
+      background: #fffafa;
+    }
+
+    .question-item.status-partial {
+      border-color: var(--warn-border);
+      background: #fffdf5;
+    }
+
+    .q-title {
+      font-weight: 600;
+      font-size: 1.03rem;
+      margin: 0 0 12px;
+    }
+
+    .dialogue-box {
+      background: #f1f5f9;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+    }
+
+    .dialogue-box p {
+      margin: 4px 0;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      appearance: none;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+    }
+
+    .option-btn.opt-correct {
+      border-color: var(--success-border) !important;
+      background: var(--success-bg) !important;
+      color: var(--success-text) !important;
+      font-weight: 700;
+    }
+
+    .option-btn.opt-incorrect {
+      border-color: var(--error-border) !important;
+      background: var(--error-bg) !important;
+      color: var(--error-text) !important;
+      font-weight: 600;
+    }
+
+    .option-btn.opt-missed {
+      border: 2px dashed var(--success-border) !important;
+      background: #f0fdf4 !important;
+      color: var(--success-text) !important;
+    }
+
+    .feedback-note {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .feedback-note.visible {
+      display: block;
+    }
+
+    .feedback-note.fb-correct {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .feedback-note.fb-incorrect {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .feedback-note.fb-partial {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    /* Part 3 Specifics */
+    .examples-box {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 22px;
+      font-size: 0.94rem;
+    }
+
+    .examples-box h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .example-pair {
+      margin-bottom: 10px;
+    }
+
+    .example-pair:last-child {
+      margin-bottom: 0;
+    }
+
+    .example-pair ul {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+
+    .martin-quote {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin: 0 0 12px;
+    }
+
+    .reaction-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .pill-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .pill-btn.pill-error {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .sentence-builder {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reaction-prefix {
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid #99f6e4;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      min-width: 135px;
+      text-align: center;
+    }
+
+    .sentence-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .sentence-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    /* Buttons & Score Bars */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #115e59;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .score-banner {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .score-banner.visible {
+      display: block;
+    }
+
+    .score-banner.good {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .score-banner.mid {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .score-banner.low {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    /* Compatibility Result Box */
+    .compat-result {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      background: var(--accent-light);
+      border: 2px solid var(--accent);
+      display: none;
+    }
+
+    .compat-result.visible {
+      display: block;
+    }
+
+    .compat-result h3 {
+      margin: 0 0 8px;
+      color: #115e59;
+      font-size: 1.18rem;
+    }
+
+    .compat-score-pill {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Answer Key Table */
+    .answer-key-container {
+      margin-top: 20px;
+      display: none;
+      overflow-x: auto;
+    }
+
+    .answer-key-container.visible {
+      display: block;
+    }
+
+    table.key-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    table.key-table th,
+    table.key-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.key-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    table.key-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    @media (max-width: 600px) {
+      header.hero h1 {
+        font-size: 1.35rem;
+      }
+      section.activity-card {
+        padding: 18px 14px;
+      }
+      .reaction-prefix {
+        width: 100%;
+      }
+      .sentence-input {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      nav.section-nav, .actions-row, .btn {
+        display: none !important;
+      }
+      .answer-key-container {
+        display: block !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      section.activity-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="hero">
+      <div class="badges">
+        <span class="badge">ELE · Nivel A1 Intermedio</span>
+        <span class="badge">Ruspanski Arg</span>
+      </div>
+      <h1>Verbos tipo «gustar» y reacciones</h1>
+      <p>Practicá cómo expresar gustos, intereses y preocupaciones, y cómo reaccionar en conversaciones con amigos.</p>
+    </header>
+
+    <nav class="section-nav" aria-label="Navegación de ejercicios">
+      <a href="#parte-1">1. Reaccioná a estas frases</a>
+      <a href="#parte-2">2. Elegí la opción correcta</a>
+      <a href="#parte-3">3. ¿Somos compatibles?</a>
+    </nav>
+
+    <details class="grammar-box">
+      <summary>💡 Recordatorio rápido antes de empezar (hacer clic para abrir)</summary>
+      <div class="grammar-grid">
+        <div class="grammar-card">
+          <strong>Con verbos tipo «gustar» (me gusta, me interesa, me molesta, me preocupa)</strong>
+          • Frase afirmativa → <em>A mí también</em> (acuerdo) / <em>A mí no</em> (desacuerdo).<br>
+          • Frase negativa → <em>A mí tampoco</em> (acuerdo) / <em>A mí sí</em> (desacuerdo).
+        </div>
+        <div class="grammar-card">
+          <strong>Con verbos comunes (sueño, sé, prefiero, voy)</strong>
+          • Frase afirmativa → <em>Yo también</em> (acuerdo) / <em>Yo no</em> (desacuerdo).<br>
+          • Frase negativa → <em>Yo tampoco</em> (acuerdo) / <em>Yo sí</em> (desacuerdo).
+        </div>
+      </div>
+    </details>
+
+    <!-- PRIMERA PARTE -->
+    <section id="parte-1" class="activity-card">
+      <div class="section-header">
+        <span class="section-tag">Primera parte · Selección múltiple (2 respuestas válidas)</span>
+        <h2>Reaccioná a estas frases</h2>
+        <p>Para cada frase, seleccioná las <strong>dos</strong> reacciones posibles (una si estás de acuerdo y otra si no estás de acuerdo).</p>
+      </div>
+
+      <div id="part1-container"></div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" onclick="checkPart1()">Verificar primera parte</button>
+        <button type="button" class="btn btn-secondary" onclick="resetPart1()">Reiniciar</button>
+      </div>
+      <div id="part1-score" class="score-banner" role="status"></div>
+    </section>
+
+    <!-- SEGUNDA PARTE -->
+    <section id="parte-2" class="activity-card">
+      <div class="section-header">
+        <span class="section-tag">Segunda parte · Diálogos</span>
+        <h2>Elige la opción para que coincida con la respuesta</h2>
+        <p>Leé la reacción de la segunda persona y elegí cómo empieza el diálogo.</p>
+      </div>
+
+      <div id="part2-container"></div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" onclick="checkPart2()">Verificar segunda parte</button>
+        <button type="button" class="btn btn-secondary" onclick="resetPart2()">Reiniciar</button>
+      </div>
+      <div id="part2-score" class="score-banner" role="status"></div>
+    </section>
+
+    <!-- TERCERA PARTE -->
+    <section id="parte-3" class="activity-card">
+      <div class="section-header">
+        <span class="section-tag">Tercera parte · Respuestas libres</span>
+        <h2>¿Somos compatibles?</h2>
+        <p><strong>Consigna para el estudiante:</strong> Martín busca nuevos amigos para hacer planes los fines de semana. Lee las frases sobre sus gustos y costumbres cuando sale. Luego, reacciona con tu propia opinión usando <strong>a mí también</strong>, <strong>a mí tampoco</strong>, <strong>a mí sí</strong> o <strong>a mí no</strong>, y escribe una frase corta en <strong>presente</strong> para explicar o dar un ejemplo.</p>
+      </div>
+
+      <div class="examples-box">
+        <h3>Ejemplos</h3>
+        <div class="example-pair">
+          <strong>Martín (afirmativa):</strong> «Me encanta probar restaurantes nuevos».
+          <ul>
+            <li><em>Acuerdo:</em> <strong>A mí también</strong>, siempre busco lugares diferentes en internet.</li>
+            <li><em>Desacuerdo:</em> <strong>A mí no</strong>, prefiero ir siempre a mi pizzería favorita.</li>
+          </ul>
+        </div>
+        <div class="example-pair">
+          <strong>Martín (negativa):</strong> «No me gusta volver muy tarde a casa».
+          <ul>
+            <li><em>Acuerdo:</em> <strong>A mí tampoco</strong>, los domingos me levanto temprano.</li>
+            <li><em>Desacuerdo:</em> <strong>A mí sí</strong>, los sábados salgo hasta las tres de la mañana.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 0; color: #0f172a;">Las costumbres de Martín</h3>
+      <div id="part3-container"></div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-accent" onclick="calculateCompatibility()">Calcular compatibilidad y revisar</button>
+        <button type="button" class="btn btn-outline" onclick="copyPart3Answers()" id="copy-btn">Copiar mis respuestas</button>
+        <button type="button" class="btn btn-secondary" onclick="toggleAnswerKey()">Ver / ocultar clave de respuestas</button>
+        <button type="button" class="btn btn-secondary" onclick="resetPart3()">Reiniciar</button>
+      </div>
+
+      <div id="compat-result" class="compat-result" role="status"></div>
+
+      <div id="answer-key" class="answer-key-container">
+        <h3 style="margin-bottom: 10px;">Clave de respuestas (ejemplos posibles)</h3>
+        <table class="key-table">
+          <thead>
+            <tr>
+              <th style="width: 55px;">Ítem</th>
+              <th>Si estás de acuerdo</th>
+              <th>Si no estás de acuerdo</th>
+            </tr>
+          </thead>
+          <tbody id="answer-key-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Material didáctico de Español como Lengua Extranjera (ELE) · Nivel A1 Intermedio · <strong>Ruspanski Arg</strong>
+    </footer>
+  </div>
+
+  <script>
+    // ==========================================
+    // DATOS DE LA PRIMERA PARTE
+    // ==========================================
+    const part1Data = [
+      {
+        sentence: "1. Me gusta salir con mis amigos todos los findes.",
+        options: ["a. A mí también", "b. A mí tampoco", "c. A mí sí", "d. A mí no"],
+        correct: [0, 3],
+        explanation: "La frase es afirmativa («Me gusta...»). Por eso reaccionamos con «A mí también» (acuerdo) o «A mí no» (desacuerdo)."
+      },
+      {
+        sentence: "2. No me gusta la comida muy picante.",
+        options: ["a. A mí también", "b. A mí tampoco", "c. A mí sí", "d. A mí no"],
+        correct: [1, 2],
+        explanation: "La frase es negativa («No me gusta...»). Por eso reaccionamos con «A mí tampoco» (acuerdo) o «A mí sí» (desacuerdo)."
+      },
+      {
+        sentence: "3. Me interesa mucho conocer el Lago Titicaca en Bolivia.",
+        options: ["a. A mí también", "b. A mí tampoco", "c. A mí sí", "d. A mí no"],
+        correct: [0, 3],
+        explanation: "La frase es afirmativa («Me interesa...»). Las dos reacciones válidas son «A mí también» y «A mí no»."
+      },
+      {
+        sentence: "4. A mí me molestan los lugares con mucha gente.",
+        options: ["a. A mí también", "b. A mí tampoco", "c. A mí sí", "d. A mí no"],
+        correct: [0, 3],
+        explanation: "La frase es afirmativa («me molestan...»). Corresponde responder «A mí también» o «A mí no»."
+      },
+      {
+        sentence: "5. No me preocupa el pronóstico de lluvias para este finde...",
+        options: ["a. A mí también", "b. A mí tampoco", "c. A mí sí", "d. A mí no"],
+        correct: [1, 2],
+        explanation: "La frase es negativa («No me preocupa...»). Las reacciones correctas son «A mí tampoco» (acuerdo) y «A mí sí» (desacuerdo)."
+      }
+    ];
+
+    // ==========================================
+    // DATOS DE LA SEGUNDA PARTE
+    // ==========================================
+    const part2Data = [
+      {
+        line1: "— [...] al Caribe.",
+        line2: "— ¡Sí, yo también!",
+        options: [
+          "a. Me encanta viajar...",
+          "b. Sueño con viajar...",
+          "c. Me interesa viajar..."
+        ],
+        correct: 1,
+        explanation: "Correcta: «b. Sueño con viajar...». La respuesta usa «yo también» (sujeto «yo»), que coincide con «(yo) sueño», no con verbos tipo «gustar»."
+      },
+      {
+        line1: "— [...] quién es él.",
+        line2: "— Yo tampoco.",
+        options: [
+          "a. Me interesa saber...",
+          "b. Me pregunto...",
+          "c. No sé..."
+        ],
+        correct: 2,
+        explanation: "Correcta: «c. No sé...». «Yo tampoco» reacciona a una oración negativa con sujeto «yo» («yo no sé»)."
+      },
+      {
+        line1: "— [...] mirar fútbol.",
+        line2: "— A mí no.",
+        options: [
+          "a. Me encanta...",
+          "b. No me gusta...",
+          "c. Prefiero..."
+        ],
+        correct: 0,
+        explanation: "Correcta: «a. Me encanta...». «A mí no» expresa desacuerdo con una frase afirmativa que usa un verbo tipo «gustar»."
+      },
+      {
+        line1: "— [...] ir a ese museo.",
+        line2: "— ¿Por qué no? A mí sí.",
+        options: [
+          "a. Me interesa mucho...",
+          "b. No me interesa...",
+          "c. No voy a..."
+        ],
+        correct: 1,
+        explanation: "Correcta: «b. No me interesa...». «A mí sí» expresa desacuerdo frente a una oración negativa con verbo dativo."
+      },
+      {
+        line1: "— [...] más el cine que el teatro.",
+        line2: "— A mí no, yo prefiero el teatro.",
+        options: [
+          "a. Me gusta...",
+          "b. No me gusta...",
+          "c. Voy a..."
+        ],
+        correct: 0,
+        explanation: "Correcta: «a. Me gusta...». «A mí no» contradice la afirmación «Me gusta más el cine que el teatro»."
+      }
+    ];
+
+    // ==========================================
+    // DATOS DE LA TERCERA PARTE
+    // ==========================================
+    const part3Data = [
+      {
+        quote: "1. «Me molesta cuando mis amigos llegan tarde a un encuentro».",
+        polarity: "affirmative",
+        agreeKey: "<strong>A mí también</strong>, siempre llego puntual.",
+        disagreeKey: "<strong>A mí no</strong>, a veces yo también llego diez minutos tarde."
+      },
+      {
+        quote: "2. «No me interesa ir a conciertos con mucha gente».",
+        polarity: "negative",
+        agreeKey: "<strong>A mí tampoco</strong>, prefiero escuchar música en casa.",
+        disagreeKey: "<strong>A mí sí</strong>, compro entradas para festivales todo el tiempo."
+      },
+      {
+        quote: "3. «Me gusta organizar excursiones a la naturaleza o hacer pícnics en el parque».",
+        polarity: "affirmative",
+        agreeKey: "<strong>A mí también</strong>, camino por la montaña todos los fines de semana.",
+        disagreeKey: "<strong>A mí no</strong>, prefiero actividades dentro de la ciudad."
+      },
+      {
+        quote: "4. «Me preocupa gastar demasiado dinero en una sola noche».",
+        polarity: "affirmative",
+        agreeKey: "<strong>A mí también</strong>, siempre miro los precios antes de pedir.",
+        disagreeKey: "<strong>A mí no</strong>, los fines de semana no pienso en el presupuesto."
+      },
+      {
+        quote: "5. «No me encanta bailar en discotecas; prefiero charlar en un bar tranquilo».",
+        polarity: "negative",
+        agreeKey: "<strong>A mí tampoco</strong>, hablo mucho y la música fuerte me cansa.",
+        disagreeKey: "<strong>A mí sí</strong>, salgo a bailar con mis amigos todos los viernes."
+      },
+      {
+        quote: "6. «Me interesa mucho el cine independiente y voy al teatro al menos mes por medio».",
+        polarity: "affirmative",
+        agreeKey: "<strong>A mí también</strong>, veo películas europeas cada semana.",
+        disagreeKey: "<strong>A mí no</strong>, nunca voy al teatro; prefiero ver series en casa."
+      },
+      {
+        quote: "7. «No me molesta cambiar de plan a último momento si llueve o hace frío».",
+        polarity: "negative",
+        agreeKey: "<strong>A mí tampoco</strong>, siempre busco una alternativa rápida.",
+        disagreeKey: "<strong>A mí sí</strong>, odio cancelar una salida organizada."
+      },
+      {
+        quote: "8. «Me gusta cocinar en casa e invitar a mis amigos a cenar».",
+        polarity: "affirmative",
+        agreeKey: "<strong>A mí también</strong>, preparo pasta casera para todo el grupo.",
+        disagreeKey: "<strong>A mí no</strong>, no cocino bien y siempre pido comida por aplicación."
+      }
+    ];
+
+    const reactionChoices = ["A mí también", "A mí tampoco", "A mí sí", "A mí no"];
+
+    // Estado del usuario
+    let part1Selections = part1Data.map(() => new Set());
+    let part2Selections = part2Data.map(() => null);
+    let part3Reactions = part3Data.map(() => null);
+
+    // ==========================================
+    // RENDERIZADO INICIAL
+    // ==========================================
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = part1Data.map((item, qIdx) => `
+        <div class="question-item" id="p1-q-${qIdx}">
+          <p class="q-title">${item.sentence}</p>
+          <div class="options-grid">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button"
+                class="option-btn ${part1Selections[qIdx].has(oIdx) ? "selected" : ""}"
+                id="p1-q-${qIdx}-opt-${oIdx}"
+                onclick="togglePart1Option(${qIdx},${oIdx})">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback-note" id="p1-fb-${qIdx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function renderPart2() {
+      const container = document.getElementById("part2-container");
+      container.innerHTML = part2Data.map((item, qIdx) => `
+        <div class="question-item" id="p2-q-${qIdx}">
+          <div class="dialogue-box">
+            <p>${item.line1}</p>
+            <p>${item.line2}</p>
+          </div>
+          <div class="options-grid">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button"
+                class="option-btn ${part2Selections[qIdx] === oIdx ? "selected" : ""}"
+                id="p2-q-${qIdx}-opt-${oIdx}"
+                onclick="selectPart2Option(${qIdx},${oIdx})">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback-note" id="p2-fb-${qIdx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function renderPart3() {
+      const container = document.getElementById("part3-container");
+      container.innerHTML = part3Data.map((item, idx) => `
+        <div class="question-item" id="p3-q-${idx}">
+          <p class="martin-quote">${item.quote}</p>
+          <div class="reaction-pills" role="group" aria-label="Elegí tu reacción para la frase ${idx + 1}">
+            ${reactionChoices.map((choice) => `
+              <button type="button"
+                class="pill-btn ${part3Reactions[idx] === choice ? "active" : ""}"
+                id="p3-q-${idx}-pill-${choice.replace(/\s+/g, "-")}"
+                onclick="selectPart3Reaction(${idx}, '${choice}')">
+                ${choice}
+              </button>
+            `).join("")}
+          </div>
+          <div class="sentence-builder">
+            <span class="reaction-prefix" id="p3-prefix-${idx}">
+              ${part3Reactions[idx] ? part3Reactions[idx] + "," : "Tu reacción..."}
+            </span>
+            <input type="text"
+              class="sentence-input"
+              id="p3-input-${idx}"
+              placeholder="completá con una frase corta en presente..."
+              aria-label="Explicación en presente para la frase ${idx + 1}">
+          </div>
+          <div class="feedback-note" id="p3-fb-${idx}"></div>
+        </div>
+      `).join("");
+
+      const keyBody = document.getElementById("answer-key-body");
+      keyBody.innerHTML = part3Data.map((item, idx) => `
+        <tr>
+          <td><strong>${idx + 1}</strong></td>
+          <td>${item.agreeKey}</td>
+          <td>${item.disagreeKey}</td>
+        </tr>
+      `).join("");
+    }
+
+    // ==========================================
+    // LÓGICA PRIMERA PARTE
+    // ==========================================
+    function togglePart1Option(qIdx, oIdx) {
+      const set = part1Selections[qIdx];
+      if (set.has(oIdx)) {
+        set.delete(oIdx);
+      } else {
+        set.add(oIdx);
+      }
+      const btn = document.getElementById(`p1-q-${qIdx}-opt-${oIdx}`);
+      btn.classList.toggle("selected", set.has(oIdx));
+    }
+
+    function checkPart1() {
+      let perfectCount = 0;
+
+      part1Data.forEach((item, qIdx) => {
+        const card = document.getElementById(`p1-q-${qIdx}`);
+        const fb = document.getElementById(`p1-fb-${qIdx}`);
+        const selected = part1Selections[qIdx];
+        const correctSet = new Set(item.correct);
+
+        card.classList.remove("status-correct", "status-incorrect", "status-partial");
+        fb.classList.remove("fb-correct", "fb-incorrect", "fb-partial", "visible");
+
+        let hasWrongSelection = false;
+        let correctSelectedCount = 0;
+
+        item.options.forEach((_, oIdx) => {
+          const btn = document.getElementById(`p1-q-${qIdx}-opt-${oIdx}`);
+          btn.classList.remove("opt-correct", "opt-incorrect", "opt-missed");
+
+          if (selected.has(oIdx)) {
+            if (correctSet.has(oIdx)) {
+              btn.classList.add("opt-correct");
+              correctSelectedCount++;
+            } else {
+              btn.classList.add("opt-incorrect");
+              hasWrongSelection = true;
+            }
+          } else if (correctSet.has(oIdx)) {
+            btn.classList.add("opt-missed");
+          }
+        });
+
+        if (!hasWrongSelection && correctSelectedCount === correctSet.size) {
+          perfectCount++;
+          card.classList.add("status-correct");
+          fb.classList.add("fb-correct", "visible");
+          fb.textContent = "✓ ¡Muy bien! " + item.explanation;
+        } else if (!hasWrongSelection && correctSelectedCount > 0) {
+          card.classList.add("status-partial");
+          fb.classList.add("fb-partial", "visible");
+          fb.textContent = "⚠ Elegiste una opción correcta, pero te faltó marcar la otra reacción posible (en borde punteado verde). " + item.explanation;
+        } else {
+          card.classList.add("status-incorrect");
+          fb.classList.add("fb-incorrect", "visible");
+          fb.textContent = "✗ Revisá las opciones marcadas en verde. " + item.explanation;
+        }
+      });
+
+      const scoreBox = document.getElementById("part1-score");
+      scoreBox.className = "score-banner visible " + (perfectCount === 5 ? "good" : perfectCount >= 3 ? "mid" : "low");
+      scoreBox.textContent = `Resultado Primera Parte: ${perfectCount} de ${part1Data.length} ítems completos correctos.`;
+    }
+
+    function resetPart1() {
+      part1Selections = part1Data.map(() => new Set());
+      renderPart1();
+      const scoreBox = document.getElementById("part1-score");
+      scoreBox.className = "score-banner";
+      scoreBox.textContent = "";
+    }
+
+    // ==========================================
+    // LÓGICA SEGUNDA PARTE
+    // ==========================================
+    function selectPart2Option(qIdx, oIdx) {
+      part2Selections[qIdx] = oIdx;
+      part2Data[qIdx].options.forEach((_, idx) =>
